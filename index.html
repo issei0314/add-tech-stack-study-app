@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Tech Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="enhancements.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <a href="#/" class="brand">Add Tech Stack</a>
+    <div class="header-actions">
+      <a href="#/reference" class="reference-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H10a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5Z"/>
+          <path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H14a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5Z"/>
+        </svg>
+        <span class="reference-label-desktop">技術図鑑</span>
+        <span class="reference-label-mobile">図鑑</span>
+      </a>
+      <div id="pyodide-status" class="pyodide-status">Python実行環境を読み込み中...</div>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <!-- ポータル(トップページ): 技術スタックのカード一覧 -->
+  <section id="portal-view" class="portal-view">
+    <section class="goal-selector" aria-labelledby="goal-selector-title">
+      <div class="goal-selector-copy">
+        <div class="goal-eyebrow">LEARNING GOAL</div>
+        <h1 id="goal-selector-title">学んだ先に、何を作れるようになりたい？</h1>
+        <p>興味のある業務テーマを1つ選ぶと、第20回の完成課題がそのテーマに切り替わります。Pythonで実際に処理を作り、出力テストに合格するとゴール達成です。</p>
+      </div>
+      <div id="goal-options" class="goal-options" aria-label="作りたいものを選択"></div>
+      <p class="goal-scope-note">Pythonでは、システムの中核となる「計算・判定・データ処理」とコードの読み方を学びます。その後は目的に応じて、Web技術・データベース・フレームワーク・ライブラリへ進みます。</p>
+    </section>
+
+    <div class="portal-head">
+      <h2>ゴールにつながる技術スタック</h2>
+      <p>基礎を身につけた後は、中級という区切りではなく、作りたいものに必要な技術を選びます。</p>
+    </div>
+    <div id="portal-grid" class="portal-grid"></div>
+  </section>
+
+  <!-- コース(選択したモジュールのレッスン画面) -->
+  <div id="course-view" class="course-view" hidden>
+    <div class="app-body">
+      <nav id="sidebar" class="sidebar">
+        <button id="back-to-portal" class="back-to-portal">← すべてのコース</button>
+        <div id="course-name" class="course-name"></div>
+        <div id="course-goal" class="course-goal"></div>
+        <div class="sidebar-title">レッスン一覧</div>
+        <ul id="lesson-list" class="lesson-list"></ul>
+        <button id="reset-progress" class="link-button">進捗をリセット</button>
+      </nav>
+
+      <main id="lesson-main" class="lesson-main">
+        <div class="empty-state">読み込み中...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 複数の言語・技術を横断して調べられるリファレンス -->
+  <section id="reference-view" class="reference-view" hidden>
+    <a href="#/" class="reference-back">← 学習コースへ戻る</a>
+    <div class="reference-hero">
+      <div class="reference-eyebrow">TECHNOLOGY FIELD GUIDE</div>
+      <h1>技術図鑑</h1>
+      <p>言語や技術を選び、その中の型・関数・メソッド・構文を調べられます。講義で扱っていない項目も収録し、公式資料を読むための入口として使います。</p>
+    </div>
+    <div class="reference-tools">
+      <div class="reference-tool-label">技術を選ぶ</div>
+      <div id="reference-technologies" class="reference-technologies" aria-label="言語・技術を選ぶ"></div>
+      <div id="reference-technology-summary" class="reference-technology-summary"></div>
+      <label class="reference-search">
+        <span>用語を検索</span>
+        <input id="reference-search-input" type="search" placeholder="選択中の技術から用語を検索">
+      </label>
+      <div class="reference-tool-label reference-category-label">カテゴリで絞り込む</div>
+      <div id="reference-filters" class="reference-filters" aria-label="カテゴリで絞り込む"></div>
+    </div>
+    <div id="reference-count" class="reference-count"></div>
+    <div id="reference-grid" class="reference-grid"></div>
+    <div id="reference-empty" class="reference-empty" hidden>該当する用語がありません。別の言葉で検索してみてください。</div>
+  </section>
+</main>
+
+<!-- ポータルに並べる学習モジュール(技術スタック)の一覧 -->
+<script src="modules.js"></script>
+
+<!-- 技術図鑑の階層データ -->
+<script src="reference.js"></script>
+
+<!-- レッスンファイル一覧(新しいレッスンを追加するときはここに1行足すだけ) -->
+<script src="lessons/manifest.js"></script>
+
+<!-- アプリ本体 -->
+<script src="study-core.js"></script>
+<script src="learning-data.js"></script>
+<script src="app.js"></script>
+<script src="enhancement-base.js"></script>
+<script src="course-data.js"></script>
+<script src="course-html-css.js"></script>
+<script src="course-javascript.js"></script>
+<script src="course-sql.js"></script>
+<script src="course-php.js"></script>
+<script src="course-runtime.js"></script>
+<script src="enhancement-editor.js"></script>
+<script src="enhancement-runtime.js"></script>
+<script src="enhancement-learning.js"></script>
+<script src="enhancement-highlight.js"></script>
+<script src="course-integration.js"></script>
+</body>
+</html>
